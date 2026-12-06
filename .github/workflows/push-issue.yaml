@@ -1,0 +1,24 @@
+name: Create Issue on Push
+
+on:
+  push:
+
+permissions:
+  issues: write
+
+jobs:
+  create-issue:
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: Create Issue with GitHub CLI
+        run: |
+          gh api \
+            --method POST \
+            "repos/$GITHUB_REPOSITORY/issues" \
+            -f title="Push 이벤트 자동 생성 Issue" \
+            -f body="Push 이벤트가 발생하여 자동으로 생성된 Issue입니다." \
+            --jq '.html_url'
